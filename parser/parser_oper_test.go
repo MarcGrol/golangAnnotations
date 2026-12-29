@@ -28,6 +28,10 @@ func TestStructOperationsInDir(t *testing.T) {
 			assert.Equal(t, "context.Context", o.InputArgs[0].TypeName)
 			assert.False(t, o.InputArgs[0].IsSlice())
 
+			assert.Empty(t, o.InputArgs[0].CommentLines)
+			assert.Equal(t, []string{"// Query parameters"}, o.InputArgs[1].DocLines)
+			assert.Equal(t, []string{"// Key-value pairs"}, o.InputArgs[1].CommentLines)
+			assert.Empty(t, o.InputArgs[2].DocLines)
 			assert.Equal(t, "data", o.InputArgs[1].Name)
 			assert.Equal(t, "map[string]string", o.InputArgs[1].TypeName)
 			assert.False(t, o.InputArgs[1].IsSlice())
