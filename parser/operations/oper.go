@@ -15,7 +15,12 @@ type Service struct {
 }
 
 // docline for getPersons
-func (s *Service) getPersons(ctx context.Context, data map[string]string, slice []string) ([]Person, error) {
+func (s *Service) getPersons(
+	ctx context.Context,
+	// Query parameters
+	data map[string]string, // Key-value pairs
+	slice []string,
+) ([]Person, error) {
 	return []Person{
 		{Name: "Marc"},
 		{Name: "Eva"},

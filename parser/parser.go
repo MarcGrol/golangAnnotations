@@ -107,6 +107,7 @@ func doParseFile(srcFilename string) (*astVisitor, error) {
 		Imports: map[string]string{},
 	}
 	v.CurrentFilename = srcFilename
+	attachParameterComments(fileSet, file)
 	ast.Walk(v, file)
 
 	return v, nil
@@ -188,6 +189,11 @@ func parseDir(dirName string, includeRegex string, excludeRegex string) (map[str
 		return packageMap, err
 	}
 
+	for _, pkg := range packageMap {
+		for _, file := range pkg.Files {
+			attachParameterComments(fileSet, file)
+		}
+	}
 	return packageMap, nil
 }
 
